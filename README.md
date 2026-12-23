@@ -7,7 +7,7 @@ flowchart TD
     B["Landsat imagery"]
     C["Cloud masking"]
     D["Annual composites"]
-    E["MNDWI"]
+    E["NDWI, MNDWI, NDVI, AWEIsh, SCoWI"]
     F["Otsu threshold"]
     G["Shoreline extraction"]
     H["GeoJSON export"]
