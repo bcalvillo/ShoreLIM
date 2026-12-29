@@ -1,4 +1,4 @@
-# ShoreLIM
+# shoreLIM
 
 ![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
 ![Google Colab](https://img.shields.io/badge/Google%20Colab-ready-F9AB00?logo=googlecolab&logoColor=white)
@@ -46,44 +46,87 @@ Blue steps run in Google Earth Engine and yellow steps run in Colab.
 
 Composites can be downloaded for any of these indices. Shorelines are extracted from the **MNDWI** composites.
 
-## Settings
+## Requirements
 
-| Variable | Description |
-|---|---|
-| `fc` | Earth Engine `FeatureCollection` with the AOI polygons, each with a numeric `id` |
-| `START_YEAR`, `END_YEAR` | First and last year to process |
-| `CLOUD` | Maximum cloud cover per image (%) |
-| `CALC_INDICES` | Indices to compute, e.g. `{'MNDWI': True, 'NDWI': False}` |
-| `FOLDER_TIFF_SAT` | Output folder in Google Drive |
+- A Google account with Google Drive
+- A [Google Earth Engine](https://earthengine.google.com/) account and project
+- Python packages: `earthengine-api`, `geemap`, `geopandas`, `numpy`, `rasterio`, `requests`, `scikit-image`, `shapely`, and GDAL
 
-## Usage
+If Colab reports a missing package, install it in a new cell, for example:
 
-1. Open the notebook in Google Colab.
-2. Mount Google Drive and sign in to Earth Engine.
-3. Define the AOI polygons and the settings above.
-4. Run all cells.
+```python
+!pip install rasterio geemap
+```
+
+## Quick start
+
+1. Open `shoreLIM_code.ipynb` in Google Colab.
+2. Run the import cell and mount Google Drive.
+3. Sign in to Earth Engine with your own project:
+
+   ```python
+   ee.Authenticate()
+   ee.Initialize(project='ee-YOURuser')
+   ```
+
+4. Set the path to your AOI, a Shapefile or GeoJSON with one or more polygons:
+
+   ```python
+   shp_path = r"/content/drive/MyDrive/YOURfolder/YOUR_AOI.geojson"
+   ```
+
+   The file must have a defined coordinate system. It is converted to WGS84, and the polygons are numbered 1, 2, 3... in the order of the file.
+
+5. Edit the parameters below and run the remaining cells.
+
+## Parameters
+
+| Parameter | Description | Example |
+|---|---|---|
+| `FOLDER_TIFF_SAT` | Google Drive folder for the composites and shorelines | `'/content/drive/MyDrive/YOURfolder'` |
+| `START_YEAR` | First year | `1987` |
+| `END_YEAR` | Last year (included) | `2020` |
+| `CLOUD` | Images with this cloud cover (%) or more are excluded | `30` |
+| `CALC_INDICES` | Spectral indices to compute | `{'MNDWI': True, 'NDWI': False, ...}` |
+| `CLEAN_SHORE` | Contours of this length (m) or shorter are discarded | `1000` |
+
+**Choosing `CLEAN_SHORE`:** about 70% of the beach length is recommended. This removes short contours that are not the shoreline, such as lagoons, pools, or buildings.
 
 ## Output
 
 ```text
 FOLDER_TIFF_SAT/
-├── MNDWI_poly1_1987.tif          annual composite (30 m)
+├── MNDWI_poly1_1987.tif          annual composite, 30 m
 ├── MNDWI_poly1_1988.tif
 ├── ...
 └── shorelines/
-    └── shorelines_poly1.geojson  all shorelines of polygon 1
+    ├── shorelines_poly1.geojson  all years of polygon 1
+    └── shorelines_poly2.geojson
 ```
 
-Each shoreline stores the polygon (`poly_id`), the year (`year`), the contour number (`contour_id`), the Otsu threshold (`otsu`), and the source image (`source`). Coordinates are in the UTM zone of the polygon.
+Each line in the GeoJSON has these attributes:
 
-## Notes
+| Attribute | Description |
+|---|---|
+| `poly_id` | Polygon number |
+| `year` | Year in which the composite starts |
+| `contour_id` | Contour number within the composite |
+| `otsu` | Otsu threshold used |
+| `source` | Composite file |
 
-- Each composite covers October to August and is named after the year in which it **starts**: `1987` runs from October 1987 to August 1988.
-- Contours of 1 km or shorter are discarded.
-- Shorelines are not corrected for tide.
+Coordinates are in the WGS84 / UTM zone of each polygon.
+
+## Good to know
+
+- **Year convention.** Each composite runs from 1 October to 31 August and is named after the year in which it **starts**: `1987` covers October 1987 to August 1988.
+- **Existing files are not downloaded again.** If you change `CLOUD` or the AOI, use a new folder or delete the old composites first.
+- **All MNDWI composites in the folder are processed,** including years outside `START_YEAR` and `END_YEAR`.
+- **Check the result.** Long contours that are not the shoreline, such as harbours or rivers, can remain and should be removed by hand.
+- **No tidal correction** is applied to the shorelines.
 
 ## References
 
 - Cipolletti, M. P., Delrieux, C. A., Perillo, G. M., & Piccolo, M. C. (2012). Superresolution border segmentation and measurement in remote sensing images. *Computers & Geosciences*, 40, 87–96.
 - Gorelick, N., Hancher, M., Dixon, M., Ilyushchenko, S., Thau, D., & Moore, R. (2017). Google Earth Engine: Planetary-scale geospatial analysis for everyone. *Remote Sensing of Environment*, 202, 18–27.
 - Otsu, N. (1979). A threshold selection method from gray-level histograms. *IEEE Transactions on Systems, Man, and Cybernetics*, 9(1), 62–66.
+66.
