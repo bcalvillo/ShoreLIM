@@ -143,9 +143,3 @@ Coordinates are in the WGS84 / UTM zone of each polygon.
 | `dist_1987` ... `dist_2025` | Shoreline position each year, as the distance (m) along the transect from its origin |
 | `coord` | Reference point of the transect, as an (x, y) tuple |
 | `SUBTRAM` | Code of the beach or coastal segment the transect belongs to |
-
-## References
-
-- Cipolletti, M. P., Delrieux, C. A., Perillo, G. M., & Piccolo, M. C. (2012). Superresolution border segmentation and measurement in remote sensing images. *Computers & Geosciences*, 40, 87–96.
-- Gorelick, N., Hancher, M., Dixon, M., Ilyushchenko, S., Thau, D., & Moore, R. (2017). Google Earth Engine: Planetary-scale geospatial analysis for everyone. *Remote Sensing of Environment*, 202, 18–27.
-- Otsu, N. (1979). A threshold selection method from gray-level histograms. *IEEE Transactions on Systems, Man, and Cybernetics*, 9(1), 62–66.
