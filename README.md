@@ -116,6 +116,14 @@ Each line in the GeoJSON has these attributes:
 
 Coordinates are in the WGS84 / UTM zone of each polygon.
 
+## Good to know
+
+- **Year convention.** Each composite runs from 1 October to 31 August and is named after the year in which it **starts**: `1987` covers October 1987 to August 1988.
+- **Existing files are not downloaded again.** If you change `CLOUD` or the AOI, use a new folder or delete the old composites first.
+- **All MNDWI composites in the folder are processed,** including years outside `START_YEAR` and `END_YEAR`.
+- **Check the result.** Long contours that are not the shoreline, such as harbours or rivers, can remain and should be removed by hand.
+
+
 ## Dataset
 
 [`shoreLIM_shoreCAT.pkl`](shoreLIM_shoreCAT.pkl) contains annual shoreline positions along the Catalan coast (NE Spain), measured on cross-shore transects from shorelines extracted with ShoreLIM.
@@ -135,13 +143,6 @@ Coordinates are in the WGS84 / UTM zone of each polygon.
 | `dist_1987` ... `dist_2025` | Shoreline position each year, as the distance (m) along the transect from its origin |
 | `coord` | Reference point of the transect, as an (x, y) tuple |
 | `SUBTRAM` | Code of the beach or coastal segment the transect belongs to |
-
-## Good to know
-
-- **Year convention.** Each composite runs from 1 October to 31 August and is named after the year in which it **starts**: `1987` covers October 1987 to August 1988.
-- **Existing files are not downloaded again.** If you change `CLOUD` or the AOI, use a new folder or delete the old composites first.
-- **All MNDWI composites in the folder are processed,** including years outside `START_YEAR` and `END_YEAR`.
-- **Check the result.** Long contours that are not the shoreline, such as harbours or rivers, can remain and should be removed by hand.
 
 ## References
 
