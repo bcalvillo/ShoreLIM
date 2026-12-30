@@ -126,7 +126,7 @@ Coordinates are in the WGS84 / UTM zone of each polygon.
 
 ## Dataset
 
-[`shoreLIM_shoreCAT.pkl`](shoreLIM_shoreCAT.pkl) contains annual shoreline positions along the Catalan coast (NE Spain), measured on cross-shore transects from shorelines extracted with ShoreLIM.
+[`shoreLIM_shoreCAT.pkl`](shoreLIM_shoreCAT.pkl) contains annual shoreline positions along the Catalan coast, measured on cross-shore transects from shorelines extracted with ShoreLIM.
 
 | | |
 |---|---|
