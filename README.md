@@ -44,7 +44,7 @@ Blue steps run in Google Earth Engine and yellow steps run in Colab.
 | AWEIsh | Blue + 2.5 Green − 1.5 (NIR + SWIR1) − 0.25 SWIR2 |
 | SCoWI | Blue + 2 (Green − NIR) − 0.75 SWIR1 − 0.5 SWIR2 |
 
-Composites can be downloaded for any of these indices. Shorelines are extracted from the **MNDWI** composites.
+Composites can be downloaded for any of these indices.
 
 ## Requirements
 
