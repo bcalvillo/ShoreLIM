@@ -116,6 +116,48 @@ Each line in the GeoJSON has these attributes:
 
 Coordinates are in the WGS84 / UTM zone of each polygon.
 
+## Dataset
+
+[`shoreLIM_shoreCAT.pkl`](shoreLIM_shoreCAT.pkl) contains annual shoreline positions along the Catalan coast (NE Spain), measured on cross-shore transects from shorelines extracted with ShoreLIM.
+
+| | |
+|---|---|
+| **Area** | Catalan coast, approx. 40.53–42.43° N, 0.51–3.29° E |
+| **Period** | 1987–2025 (39 annual positions) |
+| **Transects** | 2,315, typically about 100 m apart |
+| **Coastal segments** | 264 (`SUBTRAM`) |
+| **Coordinates** | WGS84 / UTM zone 31N, in metres |
+| **Format** | pandas DataFrame (pickle), one row per transect |
+
+| Column | Description |
+|---|---|
+| `transecto_id` | Transect identifier (`TR_00001` to `TR_02529`; numbering is not continuous) |
+| `dist_1987` ... `dist_2025` | Shoreline position each year, as the distance (m) along the transect from its origin |
+| `coord` | Reference point of the transect, as an (x, y) tuple |
+| `SUBTRAM` | Code of the beach or coastal segment the transect belongs to |
+
+**Missing values.** About 0.5% of the annual positions are empty (`NaN`), mostly before 2004. 2,279 transects have all 39 years, 2 have no positions at all, and 7 have no `coord`.
+
+To load the data:
+
+```python
+import pandas as pd
+
+df = pd.read_pickle("shoreLIM_shoreCAT.pkl")
+
+# Long format: one row per transect and year
+dist_cols = [c for c in df.columns if c.startswith("dist_")]
+long = df.melt(
+    id_vars=["transecto_id", "SUBTRAM"],
+    value_vars=dist_cols,
+    var_name="year",
+    value_name="distance_m",
+)
+long["year"] = long["year"].str.replace("dist_", "").astype(int)
+```
+
+The year convention and the lack of tidal correction described below also apply to this dataset.
+
 ## Good to know
 
 - **Year convention.** Each composite runs from 1 October to 31 August and is named after the year in which it **starts**: `1987` covers October 1987 to August 1988.
@@ -129,4 +171,3 @@ Coordinates are in the WGS84 / UTM zone of each polygon.
 - Cipolletti, M. P., Delrieux, C. A., Perillo, G. M., & Piccolo, M. C. (2012). Superresolution border segmentation and measurement in remote sensing images. *Computers & Geosciences*, 40, 87–96.
 - Gorelick, N., Hancher, M., Dixon, M., Ilyushchenko, S., Thau, D., & Moore, R. (2017). Google Earth Engine: Planetary-scale geospatial analysis for everyone. *Remote Sensing of Environment*, 202, 18–27.
 - Otsu, N. (1979). A threshold selection method from gray-level histograms. *IEEE Transactions on Systems, Man, and Cybernetics*, 9(1), 62–66.
-
