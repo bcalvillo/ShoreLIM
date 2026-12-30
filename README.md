@@ -136,35 +136,12 @@ Coordinates are in the WGS84 / UTM zone of each polygon.
 | `coord` | Reference point of the transect, as an (x, y) tuple |
 | `SUBTRAM` | Code of the beach or coastal segment the transect belongs to |
 
-**Missing values.** About 0.5% of the annual positions are empty (`NaN`), mostly before 2004. 2,279 transects have all 39 years, 2 have no positions at all, and 7 have no `coord`.
-
-To load the data:
-
-```python
-import pandas as pd
-
-df = pd.read_pickle("shoreLIM_shoreCAT.pkl")
-
-# Long format: one row per transect and year
-dist_cols = [c for c in df.columns if c.startswith("dist_")]
-long = df.melt(
-    id_vars=["transecto_id", "SUBTRAM"],
-    value_vars=dist_cols,
-    var_name="year",
-    value_name="distance_m",
-)
-long["year"] = long["year"].str.replace("dist_", "").astype(int)
-```
-
-The year convention and the lack of tidal correction described below also apply to this dataset.
-
 ## Good to know
 
 - **Year convention.** Each composite runs from 1 October to 31 August and is named after the year in which it **starts**: `1987` covers October 1987 to August 1988.
 - **Existing files are not downloaded again.** If you change `CLOUD` or the AOI, use a new folder or delete the old composites first.
 - **All MNDWI composites in the folder are processed,** including years outside `START_YEAR` and `END_YEAR`.
 - **Check the result.** Long contours that are not the shoreline, such as harbours or rivers, can remain and should be removed by hand.
-- **No tidal correction** is applied to the shorelines.
 
 ## References
 
